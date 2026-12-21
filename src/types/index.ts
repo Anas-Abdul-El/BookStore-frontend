@@ -25,6 +25,7 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export interface Order {
   id: number;
+  book_id: number | null; // null: entered by an admin, not tied to stock
   customer_name: string;
   customer_email: string;
   item_name: string;

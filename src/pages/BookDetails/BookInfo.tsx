@@ -1,7 +1,8 @@
 import type { Book } from "../../types/index.ts";
 import { formatPrice } from "../../utils/format.ts";
+import OrderBox from "./OrderBox.tsx";
 
-export default function BookInfo({ book }: { book: Book }) {
+export default function BookInfo({ book, onOrdered }: { book: Book; onOrdered: () => void }) {
   const details: [string, string | number | null][] = [
     ["Genre", book.genre],
     ["Published", book.published_year],
@@ -18,6 +19,7 @@ export default function BookInfo({ book }: { book: Book }) {
       <p className={`mt-1 text-sm ${book.stock > 0 ? "text-green-700" : "text-red-600"}`}>
         {book.stock > 0 ? "Available" : "Currently out of stock"}
       </p>
+      <OrderBox book={book} onOrdered={onOrdered} />
 
       <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-stone-200 pt-6 sm:grid-cols-4">
         {details.map(([label, value]) => (

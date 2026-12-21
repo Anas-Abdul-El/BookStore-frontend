@@ -8,7 +8,7 @@ import BookInfo from "./BookInfo.tsx";
 
 export default function BookDetailsPage() {
   const { id = "" } = useParams();
-  const { data, error, loading } = useAsync(() => booksApi.get(id), [id]);
+  const { data, error, loading, reload } = useAsync(() => booksApi.get(id), [id]);
 
   return (
     <div>
@@ -17,7 +17,8 @@ export default function BookDetailsPage() {
       </Link>
       <div className="mt-6">
         <ErrorAlert message={error} />
-        {loading ? (
+        {/* Only show the spinner on first load: a reload (after ordering) keeps the page in place. */}
+        {loading && !data ? (
           <Spinner />
         ) : (
           data && (
@@ -25,7 +26,7 @@ export default function BookDetailsPage() {
               <div className="mx-auto w-52 md:w-full">
                 <BookCover title={data.book.title} author={data.book.author} size="lg" />
               </div>
-              <BookInfo book={data.book} />
+              <BookInfo book={data.book} onOrdered={reload} />
             </div>
           )
         )}

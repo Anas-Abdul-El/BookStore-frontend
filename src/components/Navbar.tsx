@@ -28,6 +28,11 @@ export default function Navbar() {
           <NavLink to="/books" className={navLinkClass}>
             Books
           </NavLink>
+          {user && (
+            <NavLink to="/orders" end className={navLinkClass}>
+              My orders
+            </NavLink>
+          )}
           {isAdmin && (
             <>
               <NavLink to="/admin/books" className={navLinkClass}>

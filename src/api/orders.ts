@@ -10,7 +10,15 @@ export interface OrderInput {
   status?: OrderStatus;
 }
 
-// Every order endpoint requires an admin token.
+// Customer endpoints: any signed-in user.
+export const myOrdersApi = {
+  place: (book_id: number, quantity: number) =>
+    api<{ message: string; order: Order }>("/orders/place", { method: "POST", body: { book_id, quantity } }),
+  list: (query: { page?: number; limit?: number } = {}) =>
+    api<{ orders: Order[]; pagination: Pagination }>("/orders/mine", { query }),
+};
+
+// The rest require an admin token.
 export const ordersApi = {
   list: (query: { page?: number; limit?: number; status?: OrderStatus | undefined; search?: string | undefined } = {}) =>
     api<{ orders: Order[]; pagination: Pagination }>("/orders", { query }),

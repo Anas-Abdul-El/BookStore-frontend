@@ -42,7 +42,7 @@ export default function AdminOrdersPage() {
       ) : (
         data && (
           <>
-            <OrderTable orders={data.orders} onEdit={setEditing} onDelete={setDeleting} />
+            <OrderTable orders={data.orders} onEdit={setEditing} onDelete={setDeleting} onStatusChanged={reload} />
             <Pagination info={data.pagination} onChange={setPage} />
           </>
         )

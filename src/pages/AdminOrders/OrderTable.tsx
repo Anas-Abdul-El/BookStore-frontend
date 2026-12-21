@@ -1,14 +1,16 @@
+import { Link } from "react-router-dom";
 import type { Order } from "../../types/index.ts";
 import { formatDate, formatPrice } from "../../utils/format.ts";
-import StatusBadge from "./StatusBadge.tsx";
+import StatusSelect from "./StatusSelect.tsx";
 
 interface Props {
   orders: Order[];
   onEdit: (order: Order) => void;
   onDelete: (order: Order) => void;
+  onStatusChanged: (order: Order) => void;
 }
 
-export default function OrderTable({ orders, onEdit, onDelete }: Props) {
+export default function OrderTable({ orders, onEdit, onDelete, onStatusChanged }: Props) {
   if (orders.length === 0) return <p className="py-12 text-center text-stone-500">No orders found.</p>;
 
   return (
@@ -29,7 +31,11 @@ export default function OrderTable({ orders, onEdit, onDelete }: Props) {
         <tbody className="divide-y divide-stone-100">
           {orders.map((order) => (
             <tr key={order.id} className="hover:bg-stone-50">
-              <td className="px-4 py-3 tabular-nums text-stone-500">{order.id}</td>
+              <td className="px-4 py-3 tabular-nums">
+                <Link to={`/admin/orders/${order.id}`} className="text-accent hover:underline">
+                  #{order.id}
+                </Link>
+              </td>
               <td className="px-4 py-3">
                 <p className="font-medium">{order.customer_name}</p>
                 <p className="text-xs text-stone-500">{order.customer_email}</p>
@@ -37,7 +43,7 @@ export default function OrderTable({ orders, onEdit, onDelete }: Props) {
               <td className="px-4 py-3">{order.item_name}</td>
               <td className="px-4 py-3 text-right tabular-nums">{order.quantity}</td>
               <td className="px-4 py-3 text-right tabular-nums">{formatPrice(order.total_price)}</td>
-              <td className="px-4 py-3"><StatusBadge status={order.status} /></td>
+              <td className="px-4 py-3"><StatusSelect order={order} onChanged={onStatusChanged} /></td>
               <td className="whitespace-nowrap px-4 py-3 text-stone-500">{formatDate(order.created_at)}</td>
               <td className="whitespace-nowrap px-4 py-3 text-right">
                 <button onClick={() => onEdit(order)} className="rounded px-2 py-1 text-accent hover:bg-accent/10">
