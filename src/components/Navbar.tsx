@@ -25,7 +25,9 @@ export default function Navbar() {
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
-          {/* NAV_LINKS */}
+          <NavLink to="/books" className={navLinkClass}>
+            Books
+          </NavLink>
           {user ? (
             <>
               <span className="ml-2 hidden text-sm text-stone-500 sm:inline">
