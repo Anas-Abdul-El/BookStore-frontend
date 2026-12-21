@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout.tsx";
-import { GuestRoute } from "./components/ProtectedRoute.tsx";
+import ProtectedRoute, { GuestRoute } from "./components/ProtectedRoute.tsx";
+import AdminBooksPage from "./pages/AdminBooks/AdminBooksPage.tsx";
 import BookDetailsPage from "./pages/BookDetails/BookDetailsPage.tsx";
 import BooksPage from "./pages/Books/BooksPage.tsx";
 import HomePage from "./pages/Home/HomePage.tsx";
@@ -15,6 +16,9 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/books" element={<BooksPage />} />
         <Route path="/books/:id" element={<BookDetailsPage />} />
+        <Route path="/admin" element={<ProtectedRoute role="admin" />}>
+          <Route path="books" element={<AdminBooksPage />} />
+        </Route>
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />

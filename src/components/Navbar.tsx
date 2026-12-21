@@ -28,6 +28,11 @@ export default function Navbar() {
           <NavLink to="/books" className={navLinkClass}>
             Books
           </NavLink>
+          {isAdmin && (
+            <NavLink to="/admin/books" className={navLinkClass}>
+              Manage books
+            </NavLink>
+          )}
           {user ? (
             <>
               <span className="ml-2 hidden text-sm text-stone-500 sm:inline">
